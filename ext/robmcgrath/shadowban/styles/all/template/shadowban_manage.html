@@ -1,0 +1,60 @@
+<!-- INCLUDE overall_header.html -->
+
+<h2>{L_SHADOWBAN_MANAGE_TITLE}</h2>
+
+<!-- IF SHADOWBAN_NOTICE --><div class="successbox"><p>{SHADOWBAN_NOTICE}</p></div><!-- ENDIF -->
+
+<div class="panel">
+	<div class="inner">
+		<dl class="details">
+			<dt>{L_SHADOWBAN_TARGET}{L_COLON}</dt><dd>{SHADOWBAN_TARGET}</dd>
+			<dt>{L_SHADOWBAN_ACTIVE}{L_COLON}</dt><dd><!-- IF SHADOWBAN_ACTIVE -->{L_YES}<!-- ELSE -->{L_NO}<!-- ENDIF --></dd>
+			<!-- IF SHADOWBAN_APPLIED -->
+			<dt>{L_SHADOWBAN_APPLIED_AT}{L_COLON}</dt><dd>{SHADOWBAN_APPLIED}</dd>
+			<dt>{L_SHADOWBAN_REASON}{L_COLON}</dt><dd>{SHADOWBAN_REASON}</dd>
+			<!-- ENDIF -->
+		</dl>
+
+		<form method="post" action="">
+			<fieldset>
+				<dl>
+					<dt><label for="reason">{L_SHADOWBAN_REASON}{L_COLON}</label></dt>
+					<dd><textarea id="reason" name="reason" rows="3" cols="40"></textarea></dd>
+				</dl>
+				<p class="submit-buttons">
+					<!-- IF SHADOWBAN_ACTIVE -->
+					<input type="submit" class="button1" name="shadowban_action" value="unban" />
+					<!-- ELSE -->
+					<input type="submit" class="button1" name="shadowban_action" value="ban" />
+					<!-- ENDIF -->
+				</p>
+				{S_FORM_TOKEN}
+			</fieldset>
+		</form>
+	</div>
+</div>
+
+<h3>{L_SHADOWBAN_HISTORY}</h3>
+<div class="panel">
+	<div class="inner">
+		<table class="table1">
+			<thead>
+				<tr><th>{L_ACTION}</th><th>{L_TIME}</th><th>{L_MODERATOR}</th><th>{L_SHADOWBAN_REASON}</th></tr>
+			</thead>
+			<tbody>
+				<!-- BEGIN history -->
+				<tr>
+					<td>{history.ACTION}</td>
+					<td>{history.TIME}</td>
+					<td>{history.MODERATOR}</td>
+					<td>{history.REASON}</td>
+				</tr>
+				<!-- BEGINELSE -->
+				<tr><td colspan="4">{L_NO_ENTRIES}</td></tr>
+				<!-- END history -->
+			</tbody>
+		</table>
+	</div>
+</div>
+
+<!-- INCLUDE overall_footer.html -->

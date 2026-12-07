@@ -1,0 +1,21 @@
+{
+    "name": "robmcgrath/shadowban",
+    "type": "phpbb-extension",
+    "version": "1.0.0",
+    "description": "Shadowban management and content visibility for phpBB 3.3.19",
+    "license": "GPL-2.0-only",
+    "require": {
+        "php": ">=7.2.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "robmcgrath\\shadowban\\": ""
+        }
+    },
+    "extra": {
+        "display-name": "Shadowban",
+        "soft-require": {
+            "phpbb/phpbb": ">=3.3.19,<4.0.0@dev"
+        }
+    }
+}
