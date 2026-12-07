@@ -1,0 +1,33 @@
+services:
+    robmcgrath.shadowban.service:
+        class: robmcgrath\shadowban\service\shadowban_service
+        arguments:
+            - '@dbal.conn'
+            - '@auth'
+            - '@user'
+            - '@cache.driver'
+            - '@notification_manager'
+            - '%core.table_prefix%'
+
+    robmcgrath.shadowban.listener:
+        class: robmcgrath\shadowban\event\listener
+        arguments:
+            - '@robmcgrath.shadowban.service'
+            - '@dbal.conn'
+            - '@controller.helper'
+            - '@language'
+            - '@user'
+        tags:
+            - { name: event.listener }
+
+    robmcgrath.shadowban.controller:
+        class: robmcgrath\shadowban\controller\manage
+        arguments:
+            - '@user'
+            - '@request'
+            - '@template'
+            - '@controller.helper'
+            - '@language'
+            - '@robmcgrath.shadowban.service'
+        tags:
+            - { name: controller.service_arguments }

@@ -1,0 +1,6 @@
+robmcgrath_shadowban_manage:
+    path: /shadowban/manage/{user_id}
+    defaults:
+        _controller: robmcgrath.shadowban.controller:manage
+    requirements:
+        user_id: '\d+'

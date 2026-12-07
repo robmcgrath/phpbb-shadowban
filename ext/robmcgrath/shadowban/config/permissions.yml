@@ -1,0 +1,14 @@
+m_shadowban:
+    title: ACL_M_SHADOWBAN
+    auth: true
+    cat: misc
+
+m_shadowban_view:
+    title: ACL_M_SHADOWBAN_VIEW
+    auth: true
+    cat: misc
+
+a_shadowban:
+    title: ACL_A_SHADOWBAN
+    auth: true
+    cat: misc
